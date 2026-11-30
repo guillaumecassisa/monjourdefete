@@ -163,3 +163,33 @@
   .lp-float{display:none}
   .lp-nav .logo b{font-size:24px}
 }
+
+/* pied de page : liens */
+.lp-foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin:10px 0 8px;font-size:13px;font-weight:600}
+.lp-foot-links a{color:var(--lp-soft);text-decoration:none}
+.lp-foot-links a:hover{color:var(--lp-ink)}
+
+/* blog et pages de texte */
+.blog{padding-bottom:50px}
+.blog .lp-head h1{font-size:clamp(36px,5.5vw,58px);margin:10px 0 12px}
+.blog-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:34px 0 20px}
+.blog-card{display:block;background:#fff;border-radius:20px;padding:24px;text-decoration:none;color:inherit;box-shadow:0 14px 34px -24px rgba(53,45,39,.45);transition:transform .2s}
+.blog-card:hover{transform:translateY(-3px)}
+.blog-card h2{font-size:24px;margin:6px 0 10px;line-height:1.15}
+.blog-card p{color:var(--lp-soft);font-size:15px;line-height:1.55}
+.blog-more{display:inline-block;margin-top:12px;font-weight:600;color:var(--lp-sage);font-size:14px}
+.blog-date{font-family:var(--app-caps);letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--lp-terra)}
+.blog-back{display:inline-block;margin:30px 0 18px;font-size:14px;font-weight:600;color:var(--lp-soft);text-decoration:none}
+.prose{max-width:720px;margin:0 auto;font-size:17px;line-height:1.7}
+.prose h1{font-size:clamp(32px,5vw,48px);margin:8px 0 22px}
+.prose > h1:first-child{margin-top:40px}
+.prose h2{font-size:28px;margin:34px 0 10px;line-height:1.15}
+.prose h3{font-size:21px;margin:24px 0 8px}
+.prose p,.prose ul,.prose ol{margin:0 0 16px}
+.prose ul,.prose ol{padding-left:22px}
+.prose li{margin-bottom:6px}
+.prose a{color:var(--lp-sage);font-weight:600}
+.prose hr{border:0;border-top:1px solid rgba(133,118,105,.25);margin:30px 0}
+.blog-cta{max-width:720px;margin:40px auto 0;text-align:center;background:var(--lp-tint);border-radius:24px;padding:34px 22px}
+.blog-cta h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.blog-cta p{color:var(--lp-soft);margin-bottom:20px}

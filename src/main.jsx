@@ -11,6 +11,8 @@ import JourJ from './pages/JourJ'
 import Ecran from './pages/Ecran'
 import Imprimer from './pages/Imprimer'
 import Demo from './pages/Demo'
+import { BlogIndex, BlogArticle } from './pages/Blog'
+import { MentionsLegales, Confidentialite } from './pages/Legal'
 import './styles.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -27,6 +29,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/j/:slug" element={<JourJ />} />
           <Route path="/j/:slug/ecran" element={<Ecran />} />
           <Route path="/imprimer/:slug" element={<Imprimer />} />
+          <Route path="/blog" element={<BlogIndex />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
+          <Route path="/mentions-legales" element={<MentionsLegales />} />
+          <Route path="/confidentialite" element={<Confidentialite />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

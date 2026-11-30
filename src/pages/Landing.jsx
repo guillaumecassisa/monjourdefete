@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useSession } from '../lib/auth'
 import { THEMES, themeVars } from '../lib/themes'
@@ -6,6 +6,7 @@ import { PREMIUM_FEATURES, FREE_QUIZ_MAX } from '../lib/plan'
 import { demoEvent } from '../lib/demos'
 import InvitationCard from '../components/InvitationCard'
 import LoopEnvelope from '../components/LoopEnvelope'
+import { SiteFooter } from '../components/SiteShell'
 import '../invitation.css'
 import '../landing.css'
 
@@ -30,11 +31,12 @@ export default function Landing() {
   const s = useSession()
   const cta = s ? '/app' : '/connexion'
   const [open, setOpen] = useState(0)
+  useEffect(() => { if (location.hash) setTimeout(() => document.querySelector(location.hash)?.scrollIntoView(), 50) }, [])
   return <div className="lp">
     {/* navigation */}
     <header className="lp-nav"><div className="lp-wrap">
       <Link to="/" className="logo"><img src="/favicon.svg" alt="" /><b>Mon Jour de Fête</b></Link>
-      <nav className="lp-links"><a href="#ouvertures">Ouvertures</a><a href="#themes">Thèmes</a><a href="#jour-j">Jour J</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a></nav>
+      <nav className="lp-links"><a href="#ouvertures">Ouvertures</a><a href="#themes">Thèmes</a><a href="#jour-j">Jour J</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><Link to="/blog">Blog</Link></nav>
       <div className="row">{!s && <Link to="/connexion" className="lp-login">Connexion</Link>}<Link className="btn accent small" to={cta}>{s ? 'Mon espace' : <><span className="hide-sm">Créer mon invitation</span><span className="show-sm">Commencer</span></>}</Link></div>
     </div></header>
 
@@ -174,9 +176,6 @@ export default function Landing() {
       <div className="row wrap" style={{ justifyContent: 'center', gap: 10 }}><Link className="btn lp-btn-big lp-btn-light" to={cta}>Créer mon invitation gratuitement</Link><Link className="btn ghost lp-btn-big lp-btn-outline" to="/exemple/boheme">Voir un exemple</Link></div>
     </div></section>
 
-    <footer className="lp-footer"><div className="lp-wrap">
-      <div className="logo"><img src="/favicon.svg" alt="" /><b>Mon Jour de Fête</b></div>
-      <p className="muted">Invitations animées et jeux du jour J · fait avec ♥ en Provence · © {new Date().getFullYear()}</p>
-    </div></footer>
+    <SiteFooter />
   </div>
 }

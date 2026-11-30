@@ -31,6 +31,7 @@ export default function Login() {
           <input className="input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@exemple.fr" autoComplete="email" autoFocus /></div>
         <button className="btn accent block" disabled={busy}>{busy ? 'Envoi…' : 'Recevoir mon lien de connexion'}</button>
         {err && <p style={{ color: 'var(--app-danger)', marginTop: 10 }}>{err}</p>}
+        <p className="muted" style={{ fontSize: 12, marginTop: 14, textAlign: 'center' }}>En continuant, vous acceptez notre <a href="/confidentialite" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
       </form>}
     </div>
   </>

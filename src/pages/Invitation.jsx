@@ -229,5 +229,6 @@ function Rsvp({ ev }) {
       <textarea value={msg} onChange={(e) => setMsg(e.target.value)} maxLength={1000} placeholder="Allergies, message…" /></div>}
     <button className="isubmit" disabled={busy}>{busy ? 'Envoi…' : 'Envoyer ma réponse'}</button>
     <div className="ierr">{err}</div>
+    <p className="iprivacy">Votre réponse n’est transmise qu’aux organisateurs. <a href="/confidentialite" target="_blank" rel="noopener">Confidentialité</a></p>
   </form>
 }

@@ -146,3 +146,5 @@
 @keyframes leFlapZ{0%{z-index:4}20%{z-index:1}90%{z-index:4}}
 @keyframes leCard{0%,28%{transform:translateY(0)}52%,80%{transform:translateY(-58%)}93%,100%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.le-seal,.le-flap,.le-rot,.le-card{animation:none}}
+.iprivacy{text-align:center;font-size:12px;opacity:.65;margin-top:8px}
+.iprivacy a{color:inherit}
