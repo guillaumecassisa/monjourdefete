@@ -18,14 +18,14 @@ export default function BackdropEnvelope({ event }) {
     let G = {}, ticking = false
     function layout() {
       const vw = innerWidth, vh = innerHeight, wide = vw > 900
-      const E = wide ? Math.min(vw * 0.46, 560, vh * 0.62) : Math.min(vw * 0.9, 420, vh * 0.42)
+      const E = wide ? Math.min(vw * 0.34, 440, vh * 0.5) : Math.min(vw * 0.72, 400, vh * 0.36)
       const H = E * 0.675, C = E * 0.9, CH = C * 1.42
-      const cx = vw / 2, centerY = vh * 0.56
+      const cx = wide ? vw * 0.73 : vw / 2, centerY = vh * (wide ? 0.62 : 0.77)
       Object.assign(R.stage.style, { width: E + 'px', height: H + 'px', left: cx - E / 2 + 'px', top: centerY - H / 2 + 'px' })
       const top0 = H * 0.07; R.card.style.top = top0 + 'px'
       const stageTop = centerY - H / 2
-      const f = Math.min((vh * 0.86) / CH, (vw * 0.94) / C, 1.4)
-      G = { vh, y3: H * 0.72 - (top0 + CH), yF: vh * 0.53 - stageTop - (top0 + CH / 2), f }
+      const f = Math.min((vh * 0.8) / CH, (wide ? vw * 0.4 : vw * 0.92) / C, 1.35)
+      G = { vh, y3: H * 0.72 - (top0 + CH), yF: vh * 0.5 - stageTop - (top0 + CH / 2), f }
       update()
     }
     function update() {
