@@ -4,7 +4,7 @@ export const LEGAL = {
   site: 'Mon Jour de Fête',
   url: 'https://monjourdefete.vercel.app',
   editeur: 'Guillaume Cassisa',
-  statut: '',          // ex. « Entrepreneur individuel (micro-entreprise) »
+  statut: 'entrepreneur individuel (micro-entreprise)',
   adresse: '',         // adresse postale complète
   ville: '13370 Mallemort, France',
   siret: '',           // SIRET de l'activité
