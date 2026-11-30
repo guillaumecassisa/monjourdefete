@@ -10,6 +10,7 @@ import Invitation from './pages/Invitation'
 import JourJ from './pages/JourJ'
 import Ecran from './pages/Ecran'
 import Imprimer from './pages/Imprimer'
+import Demo from './pages/Demo'
 import './styles.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
@@ -22,6 +23,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
           <Route path="/app" element={<Private><Dashboard /></Private>} />
           <Route path="/app/e/:id" element={<Private><Editor /></Private>} />
           <Route path="/i/:slug" element={<Invitation />} />
+          <Route path="/exemple/:theme" element={<Demo />} />
           <Route path="/j/:slug" element={<JourJ />} />
           <Route path="/j/:slug/ecran" element={<Ecran />} />
           <Route path="/imprimer/:slug" element={<Imprimer />} />

@@ -129,3 +129,20 @@
 /* carte à imprimer */
 .print-page{width:148mm;height:210mm;margin:0 auto;position:relative;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body);text-align:center}
 @media print{.no-print{display:none!important}body{background:#fff}@page{size:A5;margin:0}}
+
+/* ===== enveloppe en boucle (accueil) ===== */
+.loop-env{position:relative;width:100%;padding-top:92%}
+.le-stage{position:absolute;left:0;right:0;bottom:4%;aspect-ratio:400/270;perspective:1200px;container-type:inline-size}
+.le-stage .seal{width:19%}
+.le-stage .seal span{font-size:10cqw}
+.le-stage .card-clip{clip-path:inset(-400% -80% 4px -80%)}
+.le-stage .icard{top:7%}
+.le-seal{animation:leSeal 8s infinite ease-in-out}
+.le-flap{animation:leFlapZ 8s infinite steps(1)}
+.le-rot{animation:leFlap 8s infinite ease-in-out}
+.le-card{animation:leCard 8s infinite cubic-bezier(.45,0,.2,1)}
+@keyframes leSeal{0%,8%{opacity:1;transform:translate(-50%,-50%) scale(1)}14%,90%{opacity:0;transform:translate(-50%,-50%) scale(1.35)}97%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@keyframes leFlap{0%,12%{transform:rotateX(0)}28%,84%{transform:rotateX(180deg)}96%,100%{transform:rotateX(0)}}
+@keyframes leFlapZ{0%{z-index:4}20%{z-index:1}90%{z-index:4}}
+@keyframes leCard{0%,28%{transform:translateY(0)}52%,80%{transform:translateY(-58%)}93%,100%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.le-seal,.le-flap,.le-rot,.le-card{animation:none}}

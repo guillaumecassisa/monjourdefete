@@ -23,7 +23,7 @@ export default function Invitation() {
   return <InvitationView ev={ev} />
 }
 
-function InvitationView({ ev }) {
+export function InvitationView({ ev }) {
   const t = themeOf(ev.theme)
   const c = ev.contenu || {}
   const o = ev.options || {}
@@ -113,6 +113,7 @@ function InvitationView({ ev }) {
   return (
     <div className="inv" style={themeVars(t)}>
       {ev.published === false && <div className="preview-banner">Aperçu · cette invitation n’est pas encore publiée</div>}
+      {ev.demo && <div className="preview-banner">Exemple d’invitation · <a href="/connexion">créez la vôtre gratuitement</a></div>}
       <div className="scene" ref={refs.scene}>
         <div className="sticky">
           <div className="intro" ref={refs.intro}>
@@ -203,6 +204,7 @@ function Rsvp({ ev }) {
     if (!nom.trim()) return setErr('Merci d’indiquer votre nom.')
     if (presence === null) return setErr('Merci d’indiquer si vous serez présent.')
     setBusy(true)
+    if (ev.demo) { setDone({ presence, pers, kids }); setBusy(false); return }
     try {
       await rpc('mjf_rsvp_envoyer', { p_slug: ev.slug, p_nom: nom.trim(), p_presence: presence, p_personnes: showPers ? pers : 1, p_enfants: showKids ? kids : 0, p_message: showMsg ? msg : null })
       setDone({ presence, pers, kids })
